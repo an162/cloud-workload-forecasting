@@ -63,7 +63,7 @@ Writes 24 rows with columns `timestamp,active_vm_count,aggregate_cpu_utilization
 one per holdout timestamp, in chronological order. Optionally add
 `--band-output capacity_band.csv` for the capacity band.
 
-This command **never reads holdout target values** — only the holdout's
+This command **never reads holdout target values**, only the holdout's
 `timestamp` column, which the submission must reproduce. Verified by test:
 corrupting every holdout reading leaves predictions bit-identical.
 
@@ -75,7 +75,7 @@ python -m cwfc.score_holdout --data challenge_data --predictions predictions.csv
 ```
 
 Scoring is a different command from prediction so that producing a submission
-can never print a holdout score — otherwise every development rerun would leak
+can never print a holdout score; otherwise every development rerun would leak
 that score into the author's decisions.
 
 ## 5. Reproduce the analysis
@@ -94,7 +94,7 @@ cannot ship stale outputs beside changed code, and regenerates its markdown on
 every run.
 
 [`notebooks/workload_analysis.ipynb`](notebooks/workload_analysis.ipynb) is a
-thin viewing layer over the same code — it imports `analysis/figures.py` rather
+thin viewing layer over the same code: it imports `analysis/figures.py` rather
 than re-deriving anything, so it cannot drift from `reports/`. Committed with
 outputs so it reads without running. It is generated, not hand-edited:
 `python scripts/build_notebook.py` writes its cells, executes them against the
@@ -107,8 +107,8 @@ bash scripts/verify_reproduction.sh
 ```
 
 Clones into a throwaway directory, follows every README step from a clean
-checkout — venv, install, tests, release download, checksum verification,
-prediction, scoring, analysis — and asserts the committed `predictions.csv` is
+checkout (venv, install, tests, release download, checksum verification,
+prediction, scoring, analysis) and asserts the committed `predictions.csv` is
 reproduced byte-for-byte. Set `CWFC_RELEASE_CACHE=/path/to/data-v1.tar.gz` to
 skip the 112 MB download.
 
@@ -128,7 +128,7 @@ Full reasoning, with alternatives and outcomes, in
 | Seasonality | **Detected per fold**, accepted only if the ACF clears the band at both P and 2P | Separates a real cycle from one spurious correlation |
 | Validation | Expanding-window rolling origin, 13 folds, origins 50…86 | First origin = shortest window the detector can test 2P on |
 | Selection | Lowest mean MAE; tie-band = one **paired** standard error; simpler wins | Unpaired fold-sd measured fold difficulty, not model difference |
-| Selected model | `profile_train_mean` — hourly phase profile + training-mean level | Profile kept because it removes a *predicted* bias, not on MAE |
+| Selected model | `profile_train_mean`: hourly phase profile + training-mean level | Profile kept because it removes a *predicted* bias, not on MAE |
 | Dropped | AR(1) reversion term | Its φ is set by one event and decays before the horizon ends |
 | `active_vm_count` | Persistence, declared as config | Constant **by curation**, not a property of real workloads |
 | Band | Nominal q **calibrated** to a 10% target breach; widths non-decreasing | Nominal 0.90 actually breached 12.5% out of fold |
