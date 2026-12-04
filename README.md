@@ -9,6 +9,11 @@ five, behind `last_cycle_mean` (0.1230), `seasonal_naive` (0.1400) and
 scoring, predicted that failure and §7 of
 [`reports/final_report.md`](reports/final_report.md) explains it.
 
+**Post-hoc addendum:** an equal-weight combination of the four baselines would
+have placed first (MAE 0.1167, near-zero bias), though validation alone would
+not have selected it; see
+[`reports/05_posthoc_combination.md`](reports/05_posthoc_combination.md).
+
 ---
 
 ## 1. Install
