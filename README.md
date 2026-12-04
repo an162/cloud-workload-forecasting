@@ -1,17 +1,24 @@
-# Cloud Workload Forecasting Challenge — submission
+# Cloud Workload Forecasting (Azure VM Trace)
 
 Forecasts two-hour-ahead aggregate demand for a 10,000-VM Azure trace, with
 the leakage protocol, validation evidence and decision log that justify it.
+Built for an ML forecasting challenge that was cancelled before evaluation,
+so the protocol below was self-imposed and the holdout was scored by me.
 
-**Holdout result:** the frozen model scored MAE 0.1609 and placed fourth of
-five, behind `last_cycle_mean` (0.1230), `seasonal_naive` (0.1400) and
-`persistence` (0.1468); [`DECISIONS.md`](DECISIONS.md) entry 22, written before
-scoring, predicted that failure and §7 of
-[`reports/final_report.md`](reports/final_report.md) explains it.
+**Results on the 24-step holdout (MAE, lower is better):**
 
-**Post-hoc addendum:** an equal-weight combination of the four baselines would
-have placed first (MAE 0.1167, near-zero bias), though validation alone would
-not have selected it; see
+| model | MAE | how it was chosen |
+|---|---:|---|
+| equal-weight combination of four baselines | **0.1167** | post-hoc, after the holdout was scored |
+| `last_cycle_mean` (best baseline) | 0.1230 | baseline |
+| `profile_train_mean` (frozen model) | 0.1609 | selected on training data, frozen before scoring |
+
+The frozen model placed fourth of five against the baselines;
+[`DECISIONS.md`](DECISIONS.md) entry 22, written before scoring, predicted that
+failure and §7 of [`reports/final_report.md`](reports/final_report.md) explains
+it. A post-hoc analysis then found that an equal-weight combination of the four
+baselines beats all of them, 27% better than the frozen model with near-zero
+bias, though validation alone would not have selected it; see
 [`reports/05_posthoc_combination.md`](reports/05_posthoc_combination.md).
 
 ---
